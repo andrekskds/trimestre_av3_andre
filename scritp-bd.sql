@@ -355,16 +355,27 @@ SELECT * FROM save_state;
 SELECT * FROM inventario_item;
 ```[cite: 3];
 
-SELECT 
-    j.nickname AS jogador,
-    bg.titulo AS reporte_bug,
-    bg.status
-    
-FROM jogador j
-
-INNER JOIN 
-    reporte_bug bg ON j.id_jogador = bg.fk_jogador
-    WHERE bg.status = 'ABERTO'
-    ORDER BY bg.titulo ASC;
 --4
+SELECT 
+    j.nickname,
+    bug.titulo,
+    bug.status
+FROM 
+    jogador j
+INNER JOIN     
+    reporte_bug bug ON j.id_jogador = bug.fk_jogador
+WHERE bug.status = 'ABERTO'
+ORDER BY bug.titulo ASC;
+
+--3
+SELECT 
+    j.nickname,
+    jog.resolucao_tela,
+    jog.sensibilidade_mouse
+FROM 
+    jogador j
+INNER JOIN     
+    configuracao_jogo jog ON j.id_jogador = jog.fk_jogador
+WHERE jog.modo_janela = TRUE
+ORDER BY j.nickname ASC;
 
