@@ -379,3 +379,17 @@ INNER JOIN
 WHERE jog.modo_janela = TRUE
 ORDER BY j.nickname ASC;
 
+SELECT 
+    rc.fk_partida,
+    ic.nome,
+    ic.categoria,
+    rc.posicao_x
+FROM 
+    recurso_cenario rc
+INNER JOIN 
+    item_catalogo ic ON rc.fk_item_catalogo = ic.id_item_catalogo
+WHERE 
+    rc.coletado IS NOT TRUE
+ORDER BY 
+    ic.nome ASC;
+
