@@ -379,6 +379,7 @@ INNER JOIN
 WHERE jog.modo_janela = TRUE
 ORDER BY j.nickname ASC;
 
+--8
 SELECT 
     rc.fk_partida,
     ic.nome,
