@@ -355,19 +355,7 @@ SELECT * FROM save_state;
 SELECT * FROM inventario_item;
 ```[cite: 3];
 
---4
-SELECT 
-    j.nickname,
-    bug.titulo,
-    bug.status
-FROM 
-    jogador j
-INNER JOIN     
-    reporte_bug bug ON j.id_jogador = bug.fk_jogador
-WHERE bug.status = 'ABERTO'
-ORDER BY bug.titulo ASC;
-
---3
+-- 3
 SELECT 
     j.nickname,
     jog.resolucao_tela,
@@ -379,7 +367,20 @@ INNER JOIN
 WHERE jog.modo_janela = TRUE
 ORDER BY j.nickname ASC;
 
---8
+-- 4
+SELECT 
+    j.nickname,
+    bug.titulo,
+    bug.status
+FROM 
+    jogador j
+INNER JOIN     
+    reporte_bug bug ON j.id_jogador = bug.fk_jogador
+WHERE bug.status = 'ABERTO'
+ORDER BY bug.titulo ASC;
+
+
+-- 8
 SELECT 
     rc.fk_partida,
     ic.nome,
@@ -393,4 +394,3 @@ WHERE
     rc.coletado IS NOT TRUE
 ORDER BY 
     ic.nome ASC;
-
